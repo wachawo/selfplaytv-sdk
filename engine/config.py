@@ -230,7 +230,13 @@ BALL_RADIUS   = 0.10
 # already have and cost the cover it was standing behind, which makes holding
 # the doorway the correct play rather than a timid one. At 0.6 s the reach is
 # 15 m, half the field, and the enemy has to be approached to be shot at.
-BALL_LIFETIME = 0.6
+# 0.7 s (17.5 m) since December 2026: once the enemy was approached, 15 m
+# left too many shots expiring just short, and rounds dragged on with nobody
+# hit. Over about 10,000 rounds of the full eight-team league per arm, 0.7 s
+# took the median round from 30.0 s to 27.5 s, the rounds over 45 s from 15%
+# to 10% and the timeouts from 3.3% to 1.7%; 0.75 s added little to that.
+# 17.5 m is still well under the 30 m width.
+BALL_LIFETIME = 0.7
 BALL_TICKS    = round(BALL_LIFETIME * PHYSICS_HZ)
 BALL_SPREAD   = 0.0209  # 1.2 deg in radians
 MAX_BALLS_PER_PLAYER = 2  # >= lifetime / cooldown, keeps the tensor fixed

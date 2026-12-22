@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Paint range is 17.5 m instead of 15 m (`BALL_LIFETIME` 0.6 -> 0.7 s), the
+  rule the live arena plays from December 2026. This changes the game: a team
+  trained before it still loads and plays, but it learned to aim for 15 m.
+  Measured with the shipped teams' networks over a full league, rounds got
+  shorter (median 30.0 s -> 27.5 s) and timeouts halved. Give an older team
+  some training under the new range before comparing it with its old
+  figures.
+
 ### Added
 
 - The game and the learning code as a standalone package: the paintball
