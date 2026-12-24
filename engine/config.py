@@ -221,7 +221,16 @@ N_TURN_ACTIONS  = len(TURN_BINS)
 N_SHOOT_ACTIONS = 2
 
 # Paintball projectile
-BALL_SPEED    = 25.0
+# 30 m/s since December 2026, from 25. A slower ball is one a target can step
+# out of, so shots went wide and rounds waited for somebody to blunder into
+# point-blank range. Measured with the shipped networks over about 4,000
+# rounds of all 28 pairings of a full league per variant: the median round
+# fell from 27.9 s to 21.6 s, the rounds with a 20 s stretch without a hit from
+# 14% to 4%, and hits plus misses within 1 m of a body rose from 45% to 54% of
+# shots. Speed did that better than range: 25 m/s with a 22.5 m reach gave
+# 24.2 s and made the favourites win more often. The reach below grows with
+# the speed, to 21 m.
+BALL_SPEED    = 30.0
 BALL_RADIUS   = 0.10
 # Range is SPEED * LIFETIME, and it has to stay well under the width of the
 # field. At 1.2 s a marker carried 30 m across a 30 m arena, so a player
@@ -235,7 +244,8 @@ BALL_RADIUS   = 0.10
 # hit. Over about 10,000 rounds of the full eight-team league per arm, 0.7 s
 # took the median round from 30.0 s to 27.5 s, the rounds over 45 s from 15%
 # to 10% and the timeouts from 3.3% to 1.7%; 0.75 s added little to that.
-# 17.5 m is still well under the 30 m width.
+# 17.5 m is still well under the 30 m width; so is the 21 m that 30 m/s makes
+# of it.
 BALL_LIFETIME = 0.7
 BALL_TICKS    = round(BALL_LIFETIME * PHYSICS_HZ)
 BALL_SPREAD   = 0.0209  # 1.2 deg in radians

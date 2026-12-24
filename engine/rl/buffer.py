@@ -7,8 +7,8 @@ The mask is what makes the shape safe: when the roster is larger than the
 field a model holds a slot in only some arenas, and its rows elsewhere are
 meaningless. When the roster is exactly the field the mask is all true.
 
-Reward attribution is the subtle part. A paintball fired at 15 m lands about
-0.6 s later; crediting the shooter at impact means the signal has to survive a
+Reward attribution is the subtle part. A paintball fired at 21 m, its full reach,
+lands 0.7 s later; crediting the shooter at impact means the signal has to survive a
 dozen steps of discounting before it reaches the decision that earned it. So a
 landed hit is written back to the step on which the trigger was pulled.
 """

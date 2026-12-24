@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Paintballs fly at 30 m/s instead of 25 m/s (`BALL_SPEED`), the rule the live
+  arena plays from December 2026, which takes the reach from 17.5 m to 21 m.
+  This changes the game: a team trained before it still loads and plays, but
+  it learned to lead a slower ball. Measured with the shipped teams' networks
+  over a full league, the median round fell from 27.9 s to 21.6 s and the
+  rounds with 20 s or more without a hit from 14% to 4%. Give an older team
+  some training under the new speed before comparing it with its old figures.
+
 - Paint range is 17.5 m instead of 15 m (`BALL_LIFETIME` 0.6 -> 0.7 s), the
   rule the live arena plays from December 2026. This changes the game: a team
   trained before it still loads and plays, but it learned to aim for 15 m.

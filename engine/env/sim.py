@@ -10,7 +10,7 @@ matches. Shapes used throughout:
 
 Three details here are load-bearing for learning rather than for realism:
 
-* Projectiles are swept as segments. At 25 m/s a ball covers 1.25 m per tick
+* Projectiles are swept as segments. At 30 m/s a ball covers 1.5 m per tick
   against a 0.45 m target, so a naive point test would fly straight through.
 * Hits are reported with the control step on which the shot was *fired*, so the
   trainer can credit the decision instead of the moment of impact half a second
